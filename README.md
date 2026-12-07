@@ -2,6 +2,8 @@
 
 Use the same synced Zotero user or group library from two clients. Codex runs a local MCP server. A private custom GPT calls an HTTPS Action on a server you control. Both clients read and write through Zotero Web API v3.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/wpv-chan/zotero-bridge)
+
 ## Set up the library
 
 1. Enable sync in Zotero desktop and let the first sync finish. For introductions, enable full-text content syncing and index your PDF attachments. Image-only PDFs need searchable text.
