@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: zotero-bridge
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn action:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /openapi.json
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: ZOTERO_LIBRARY_TYPE
+        value: users
+      - key: ZOTERO_LIBRARY_ID
+        sync: false
+      - key: ZOTERO_API_KEY
+        sync: false
+      - key: ACTION_TOKEN
+        generateValue: true

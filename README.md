@@ -16,6 +16,14 @@ Use the same synced Zotero user or group library from two clients. Codex runs a 
 
    On Windows, create the environment with `py -m venv .venv` and use `.venv\Scripts\python.exe` for the remaining commands.
 
+## macOS quick setup
+
+With Python 3.11+ and Codex installed, run `bash scripts/setup-macos.sh YOUR_NUMERIC_USER_ID` from this checkout in Terminal. Enter the Zotero key at the Keychain prompt. The script installs the bridge dependencies and registers the server with Codex. Keep the checkout in place and restart Codex. If several Python versions are installed, set `PYTHON_BIN` to the desired interpreter.
+
+## Host the ChatGPT Action on Render
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/wpv-chan/zotero-bridge). Enter your Zotero library ID and API key in Render's setup form. The template requests the free instance and generates a separate bearer token. Once the service is live, import its HTTPS URL followed by `/openapi.json` into a private custom GPT Action. Select API Key and Bearer, and use the generated `ACTION_TOKEN` from the service's Environment tab. Save the GPT with visibility set to Only me. Free services can take time to wake after inactivity.
+
 ## Connect desktop Codex
 
 Add this entry to your Codex user configuration in `~/.codex/config.toml`. Replace the paths and credentials on your own machine. Store this file privately. On Windows, TOML single-quoted strings can hold absolute paths with backslashes.

@@ -14,7 +14,7 @@ def authenticate(credentials: HTTPAuthorizationCredentials = Depends(HTTPBearer(
         raise HTTPException(401, "Invalid action token")
 
 
-origin = os.getenv("PUBLIC_URL")
+origin = os.getenv("PUBLIC_URL") or os.getenv("RENDER_EXTERNAL_URL")
 app = FastAPI(title="Personal Zotero Library", version="1.0.0",
               servers=[{"url": origin.rstrip("/")}] if origin else [],
               dependencies=[Depends(authenticate)])
