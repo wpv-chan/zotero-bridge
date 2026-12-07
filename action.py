@@ -8,6 +8,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
+from starlette.middleware.base import BaseHTTPMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from library import Problem, edit_paper, get_introduction, get_paper, search_papers, sync_changes
@@ -33,13 +34,15 @@ remote = make_server(stateless_http=True, json_response=True, streamable_http_pa
 mcp_app = remote.streamable_http_app()
 
 
-@mcp_app.middleware("http")
 async def authorize_mcp(request, call_next):
     scheme, _, value = request.headers.get("Authorization", "").partition(" ")
     if scheme.lower() != "bearer" or not valid_token(value):
         return JSONResponse({"detail": "Bearer token required"}, status_code=401,
                             headers={"WWW-Authenticate": "Bearer"})
     return await call_next(request)
+
+
+mcp_app.add_middleware(BaseHTTPMiddleware, dispatch=authorize_mcp)
 
 
 @asynccontextmanager
