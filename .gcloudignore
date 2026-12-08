@@ -1,0 +1,14 @@
+.gcloudignore
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.DS_Store
+.env
+.env.*
+README.md
+scripts/
+test_bridge.py
